@@ -1,0 +1,64 @@
+---
+import ScreenshotFrame from './ScreenshotFrame.astro';
+import listScreenshot from '../assets/images/screenshots/List.png';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="mx-auto max-w-6xl px-6 pt-28 pb-16 sm:pt-32">
+  <div class="grid items-center gap-12 lg:grid-cols-12">
+    <div class="order-2 lg:order-1 lg:col-span-6" data-reveal>
+      <h1 class="text-4xl leading-tight font-bold tracking-tight text-neutral-900 sm:text-5xl">
+        {t('hero.title')}
+      </h1>
+      <p class="mt-6 text-lg leading-relaxed text-neutral-600">
+        {t('hero.subtitle')}
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a
+          class="inline-flex items-center justify-center rounded-2xl bg-primary px-6 py-3 text-base font-medium text-white transition-colors hover:bg-primary-dark"
+          href="https://play.google.com/store/apps/details?id=com.tombursch.kitchenowl"
+        >
+          PlayStore
+        </a>
+        <a
+          class="inline-flex items-center justify-center rounded-2xl bg-primary px-6 py-3 text-base font-medium text-white transition-colors hover:bg-primary-dark"
+          href="https://apps.apple.com/app/kitchenowl/id1557453670"
+        >
+          AppStore
+        </a>
+        <a
+          class="inline-flex items-center justify-center rounded-2xl border border-neutral-400 px-6 py-3 text-base font-medium text-neutral-700 transition-colors hover:border-neutral-600 hover:bg-neutral-100"
+          href="https://github.com/TomBursch/kitchenowl/releases/latest"
+        >
+          {t('hero.otherPlatforms')}
+        </a>
+      </div>
+    </div>
+
+    <div
+      class="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:col-start-8"
+      data-reveal
+      data-reveal-delay="50"
+    >
+      <ScreenshotFrame
+        src={listScreenshot}
+        alt={t('hero.screenshotAlt')}
+        widths={[384, 768]}
+        sizes="(max-width: 640px) 260px, 285px"
+        loading="eager"
+        fetchpriority="high"
+        glow={true}
+        tilt={true}
+        size="lg"
+      />
+    </div>
+  </div>
+</section>

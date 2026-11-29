@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title="404" description={t('meta.notFoundDescription')} lang={lang} noindex={true}>
+  <div class="mx-auto flex max-w-4xl flex-col items-center justify-center px-6 py-32 text-center">
+    <h1 class="text-7xl font-bold text-neutral-900 sm:text-8xl">404</h1>
+    <h2 class="mt-4 text-2xl font-medium text-neutral-600">{t('notFound.title')}</h2>
+  </div>
+</BaseLayout>

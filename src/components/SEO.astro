@@ -1,0 +1,109 @@
+---
+import type { Lang } from '../i18n/ui';
+import { defaultLang, getLocalizedPath, locales, stripLangPrefix } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description: string;
+  lang: Lang;
+  isHome?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  lang,
+  isHome = false,
+  noindex = false,
+  ogImage = '/favicon.png',
+  ogImageAlt = 'KitchenOwl logo',
+} = Astro.props;
+
+const site = Astro.site ?? new URL('https://kitchenowl.org');
+const pageTitle = isHome || !title ? 'KitchenOwl' : `${title} - KitchenOwl`;
+const canonicalURL = new URL(Astro.url.pathname, site);
+const ogImageURL = new URL(ogImage, site);
+
+const barePath = stripLangPrefix(Astro.url.pathname);
+const defaultURL = new URL(getLocalizedPath(defaultLang, barePath), site);
+const alternateLinks = locales.map((code) => ({
+  code,
+  href: new URL(getLocalizedPath(code, barePath), site).href,
+}));
+
+const softwareAppSchema = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: 'KitchenOwl',
+      description,
+      url: site.href,
+      applicationCategory: 'LifestyleApplication',
+      operatingSystem: 'Android, iOS, Web, Windows, macOS, Linux',
+      isAccessibleForFree: true,
+      license: 'https://www.gnu.org/licenses/agpl-3.0.en.html',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      sameAs: [
+        'https://github.com/TomBursch/kitchenowl',
+        'https://play.google.com/store/apps/details?id=com.tombursch.kitchenowl',
+        'https://apps.apple.com/app/kitchenowl/id1557453670',
+        'https://f-droid.org/packages/com.tombursch.kitchenowl/',
+      ],
+    }
+  : null;
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="author" content="Tom Bursch" />
+<meta name="theme-color" content="#20ac64" />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+{
+  !noindex && (
+    <>
+      <link rel="canonical" href={canonicalURL.href} />
+      {alternateLinks.map(({ code, href }) => (
+        <link rel="alternate" hreflang={code} href={href} />
+      ))}
+      <link rel="alternate" hreflang="x-default" href={defaultURL.href} />
+    </>
+  )
+}
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="KitchenOwl" />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL.href} />
+<meta property="og:locale" content={lang} />
+{
+  locales
+    .filter((code) => code !== lang)
+    .map((code) => <meta property="og:locale:alternate" content={code} />)
+}
+<meta property="og:image" content={ogImageURL.href} />
+<meta property="og:image:alt" content={ogImageAlt} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL.href} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+
+{
+  softwareAppSchema && (
+    <script type="application/ld+json" set:html={JSON.stringify(softwareAppSchema)} />
+  )
+}

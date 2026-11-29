@@ -28,10 +28,12 @@ The `description` is a descriptive summary of the change the PR will make.
 - One PR per fix or feature
 
 ### Requirements
-- Hugo v0.142.0 
+- Node.js (v20+)
 
 ### Setup & Install
-- Run debug server with `hugo server`
+- Install dependencies with `npm install`
+- Run dev server with `npm run dev`
+- Build for production with `npm run build`
 
 ### Git Commit Message Style
 

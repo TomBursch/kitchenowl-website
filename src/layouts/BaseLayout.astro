@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n/ui';
+import { defaultLang, useTranslations } from '../i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+  isHome?: boolean;
+  noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  lang = defaultLang,
+  isHome = false,
+  noindex = false,
+  ogImage,
+  ogImageAlt,
+} = Astro.props;
+
+const t = useTranslations(lang);
+const resolvedDescription = description ?? t('meta.siteDescription');
+---
+
+<!doctype html>
+<html lang={lang} class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO
+      title={title}
+      description={resolvedDescription}
+      lang={lang}
+      isHome={isHome}
+      noindex={noindex}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <script
+      defer
+      data-domain="kitchenowl.org"
+      src="https://stats.kitchenowl.org/js/script.outbound-links.js"
+    ></script>
+  </head>
+  <body class="flex min-h-full flex-col bg-white text-neutral-800 antialiased">
+    <Navbar lang={lang} isHome={isHome} />
+    <main class="flex-1 overflow-x-hidden">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window && revealEls.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                const delay = el.dataset.revealDelay;
+                if (delay) {
+                  el.style.transitionDelay = `${delay}ms`;
+                }
+                el.classList.add('is-visible');
+                observer.unobserve(el);
+              }
+            }
+          },
+          { threshold: 0.1 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

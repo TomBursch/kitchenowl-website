@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import ProseLayout from '../../layouts/ProseLayout.astro';
+import { nonDefaultLocales } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  const allEntries = await getCollection('legal');
+  const byId = new Map(allEntries.map((entry) => [entry.id, entry]));
+  const baseEntries = allEntries.filter((entry) => !entry.id.includes('/'));
+
+  return nonDefaultLocales.flatMap((lang) =>
+    baseEntries.map((baseEntry) => {
+      const localizedEntry = byId.get(`${lang}/${baseEntry.id}`) ?? baseEntry;
+      return {
+        params: { lang, slug: baseEntry.id },
+        props: { entry: localizedEntry },
+      };
+    })
+  );
+}
+
+const { lang } = Astro.params;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<ProseLayout title={entry.data.title} description={entry.data.description} lang={lang}>
+  <Content />
+</ProseLayout>

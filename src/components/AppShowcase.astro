@@ -1,0 +1,189 @@
+---
+import ScreenshotFrame from './ScreenshotFrame.astro';
+import type { ImageMetadata } from 'astro';
+import listImg from '../assets/images/screenshots/List.png';
+import recipeImg from '../assets/images/screenshots/Recipe.png';
+import plannerImg from '../assets/images/screenshots/Planner.png';
+import balancesImg from '../assets/images/screenshots/Balances_Personal.png';
+import type { Lang } from '../i18n/ui';
+import { getLocalizedPath, getShowcaseTabs, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const tabs = getShowcaseTabs(lang);
+
+const imageMap: Record<(typeof tabs)[number]['id'], ImageMetadata> = {
+  'shopping-list': listImg,
+  recipes: recipeImg,
+  'meal-planner': plannerImg,
+  expenses: balancesImg,
+};
+---
+
+<section class="bg-neutral-50 py-20" id="showcase">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <h2 class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+        {t('showcase.heading')}
+      </h2>
+      <p class="mt-4 text-lg text-neutral-600">{t('showcase.subheading')}</p>
+    </div>
+
+    <div
+      class="mt-10 flex flex-wrap justify-center gap-2"
+      role="tablist"
+      aria-label={t('showcase.heading')}
+      data-showcase-tabs
+    >
+      {
+        tabs.map((tab, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${tab.id}`}
+            aria-controls={`panel-${tab.id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-tab-target={tab.id}
+            class:list={[
+              'cursor-pointer rounded-full px-5 py-2.5 text-sm font-medium transition-colors',
+              index === 0
+                ? 'bg-primary text-white shadow-xs'
+                : 'bg-white text-neutral-700 ring-1 ring-neutral-200 hover:bg-neutral-100',
+            ]}
+          >
+            {tab.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="mt-12" data-showcase-panels>
+      {
+        tabs.map((tab, index) => (
+          <div
+            id={`panel-${tab.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${tab.id}`}
+            data-tab-panel={tab.id}
+            class:list={[
+              'tab-panel grid items-center gap-10 rounded-3xl bg-white p-8 shadow-sm ring-1 ring-neutral-200/80 md:grid-cols-12 md:p-12',
+              index !== 0 && 'hidden',
+            ]}
+          >
+            <div class="flex justify-center py-2 md:col-span-5">
+              <ScreenshotFrame
+                src={imageMap[tab.id]}
+                alt={tab.alt}
+                width={640}
+                loading="eager"
+                decoding="sync"
+                glow={true}
+                size="md"
+              />
+            </div>
+
+            <div class="md:col-span-7">
+              <h3 class="text-2xl font-bold text-neutral-900 sm:text-3xl">{tab.headline}</h3>
+              <p class="mt-4 text-base leading-relaxed text-neutral-600 sm:text-lg">
+                {tab.description}
+              </p>
+
+              <ul class="mt-6 space-y-3">
+                {tab.bullets.map((bullet) => (
+                  <li class="flex items-start gap-3 text-neutral-700">
+                    <svg
+                      class="mt-1 h-5 w-5 shrink-0 text-primary"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.25"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-8">
+                <a
+                  href={getLocalizedPath(lang, '/features')}
+                  class="inline-flex items-center gap-1.5 font-medium text-primary transition-colors hover:text-primary-dark"
+                >
+                  <span>{t('showcase.seeAll')}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabList = document.querySelector('[data-showcase-tabs]');
+  if (tabList) {
+    const buttons = Array.from(tabList.querySelectorAll<HTMLButtonElement>('[data-tab-target]'));
+    const panels = document.querySelectorAll<HTMLElement>('[data-tab-panel]');
+
+    const activate = (targetId: string, focusTab = false) => {
+      buttons.forEach((btn) => {
+        const active = btn.dataset.tabTarget === targetId;
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+        btn.classList.toggle('bg-primary', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-neutral-700', !active);
+        btn.classList.toggle('ring-1', !active);
+        btn.classList.toggle('ring-neutral-200', !active);
+        btn.classList.toggle('hover:bg-neutral-100', !active);
+        if (active && focusTab) {
+          btn.focus();
+        }
+      });
+
+      panels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.tabPanel !== targetId);
+      });
+    };
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.tabTarget) {
+          activate(btn.dataset.tabTarget);
+        }
+      });
+
+      btn.addEventListener('keydown', (event) => {
+        let nextIdx: number | null = null;
+        if (event.key === 'ArrowRight') {
+          nextIdx = (idx + 1) % buttons.length;
+        } else if (event.key === 'ArrowLeft') {
+          nextIdx = (idx - 1 + buttons.length) % buttons.length;
+        } else if (event.key === 'Home') {
+          nextIdx = 0;
+        } else if (event.key === 'End') {
+          nextIdx = buttons.length - 1;
+        }
+
+        if (nextIdx !== null) {
+          event.preventDefault();
+          const nextTarget = buttons[nextIdx]?.dataset.tabTarget;
+          if (nextTarget) {
+            activate(nextTarget, true);
+          }
+        }
+      });
+    });
+  }
+</script>

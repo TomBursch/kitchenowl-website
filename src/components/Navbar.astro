@@ -1,0 +1,71 @@
+---
+import Logo from '../assets/images/kitchenowl.svg';
+import type { Lang } from '../i18n/ui';
+import { getLocalizedPath, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  isHome?: boolean;
+}
+
+const { lang, isHome = false } = Astro.props;
+const t = useTranslations(lang);
+const homeUrl = getLocalizedPath(lang, '/');
+const featuresUrl = getLocalizedPath(lang, '/features');
+const isFeatures = Astro.url.pathname.replace(/\/$/, '') === featuresUrl.replace(/\/$/, '');
+---
+
+<header>
+  <nav
+    id="mainNav"
+    data-scrolled="false"
+    class="fixed top-0 right-0 left-0 z-50 bg-transparent transition-colors duration-200 data-[scrolled=true]:bg-white/95 data-[scrolled=true]:shadow-xs data-[scrolled=true]:backdrop-blur-sm"
+  >
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
+      <a
+        href={homeUrl}
+        aria-current={isHome ? 'page' : undefined}
+        class="flex items-center gap-2.5 text-lg font-bold tracking-tight text-neutral-900 transition-colors hover:text-primary"
+      >
+        <Logo class="h-8 w-8 shrink-0" aria-hidden="true" />
+        <span>KitchenOwl</span>
+      </a>
+
+      <div class="flex items-center gap-4 sm:gap-6">
+        <a
+          href={featuresUrl}
+          aria-current={isFeatures ? 'page' : undefined}
+          class:list={[
+            'text-sm font-medium transition-colors hover:text-primary sm:text-base',
+            isFeatures ? 'text-primary' : 'text-neutral-700',
+          ]}
+        >
+          {t('nav.features')}
+        </a>
+        <a
+          href="https://docs.kitchenowl.org/"
+          class="text-sm font-medium text-neutral-700 transition-colors hover:text-primary sm:text-base"
+        >
+          {t('nav.docs')}
+        </a>
+        <a
+          href="https://app.kitchenowl.org"
+          class="rounded-2xl bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-dark"
+        >
+          {t('nav.goToWebApp')}
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  if (nav) {
+    const updateNav = () => {
+      nav.dataset.scrolled = window.scrollY > 60 ? 'true' : 'false';
+    };
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
+  }
+</script>

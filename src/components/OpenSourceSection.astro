@@ -1,0 +1,91 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getLocalizedPath, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const pillars = [
+  {
+    title: t('oss.opensource.title'),
+    description: t('oss.opensource.desc'),
+    linkLabel: t('oss.opensource.link'),
+    href: 'https://github.com/TomBursch/kitchenowl',
+    icon: 'code',
+  },
+  {
+    title: t('oss.privacy.title'),
+    description: t('oss.privacy.desc'),
+    linkLabel: t('oss.privacy.link'),
+    href: getLocalizedPath(lang, '/privacy'),
+    icon: 'shield',
+  },
+  {
+    title: t('oss.community.title'),
+    description: t('oss.community.desc'),
+    linkLabel: t('oss.community.link'),
+    href: 'https://hosted.weblate.org/engage/kitchenowl/',
+    icon: 'globe',
+  },
+] as const;
+---
+
+<section class="bg-neutral-50 py-20">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <h2 class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+        {t('oss.heading')}
+      </h2>
+      <p class="mt-4 text-lg text-neutral-600">{t('oss.subheading')}</p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+      {
+        pillars.map((pillar, index) => (
+          <div
+            class="flex flex-col justify-between rounded-2xl bg-white p-7 shadow-xs ring-1 ring-neutral-200/80"
+            data-reveal
+            data-reveal-delay={String(index * 75)}
+          >
+            <div>
+              <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                {pillar.icon === 'code' && (
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+                  </svg>
+                )}
+                {pillar.icon === 'shield' && (
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                )}
+                {pillar.icon === 'globe' && (
+                  <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+                  </svg>
+                )}
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-neutral-900">{pillar.title}</h3>
+              <p class="mt-2 text-neutral-600">{pillar.description}</p>
+            </div>
+
+            <div class="mt-6">
+              <a
+                href={pillar.href}
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-colors hover:text-primary-dark"
+              >
+                <span>{pillar.linkLabel}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

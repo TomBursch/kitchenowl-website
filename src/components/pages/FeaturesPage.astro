@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeatureBox from '../FeatureBox.astro';
+import listImg from '../../assets/images/screenshots/List.png';
+import recipeImg from '../../assets/images/screenshots/Recipe.png';
+import plannerImg from '../../assets/images/screenshots/Planner.png';
+import balancesImg from '../../assets/images/screenshots/Balances_Personal.png';
+import type { ImageMetadata } from 'astro';
+import type { Lang } from '../../i18n/ui';
+import { getFeatureSections, useTranslations } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const sections = getFeatureSections(lang);
+
+const imageMap: Partial<Record<(typeof sections)[number]['key'], ImageMetadata>> = {
+  'shopping-list': listImg,
+  recipes: recipeImg,
+  'meal-planner': plannerImg,
+  expenses: balancesImg,
+};
+---
+
+<BaseLayout title={t('featuresPage.title')} description={t('meta.featuresDescription')} lang={lang}>
+  <div class="mx-auto max-w-6xl px-6 pt-28 pb-16">
+    <h1 class="text-4xl font-bold tracking-tight text-neutral-900">{t('featuresPage.title')}</h1>
+    <p class="mt-4 text-lg text-neutral-600">{t('featuresPage.subtitle')}</p>
+
+    {
+      sections.map((section, index) => (
+        <>
+          {index > 0 && <hr class="border-neutral-200" />}
+          <FeatureBox
+            image={imageMap[section.key]}
+            alt={section.alt}
+            title={section.title}
+            right={section.right}
+          >
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </FeatureBox>
+        </>
+      ))
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "siteDescription": "KitchenOwl is a smart grocery list and recipe manager. Easily add items to your shopping list before you go shopping or create recipes and get cooking suggestions.",
+    "featuresDescription": "Explore KitchenOwl features: real-time shared shopping lists, recipe management and web scraping, meal planning, household expense tracking, and native apps.",
+    "notFoundDescription": "The requested page could not be found on KitchenOwl."
+  },
+  "nav": {
+    "home": "Home",
+    "features": "Features",
+    "docs": "Docs",
+    "goToWebApp": "Go to Web App"
+  },
+  "footer": {
+    "getKitchenowl": "Get KitchenOwl",
+    "getStarted": "Get Started",
+    "about": "About",
+    "legal": "Legal",
+    "imprint": "Imprint",
+    "license": "License",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "features": "Features",
+    "changelog": "Changelog",
+    "sourceCode": "Source Code",
+    "selfHostGuide": "Self-host guide",
+    "translation": "Translation"
+  },
+  "notFound": {
+    "title": "Page not found"
+  },
+  "hero": {
+    "title": "The last grocery app you'll ever need!",
+    "subtitle": "KitchenOwl is a smart grocery list and recipe manager. Easily add items to your shopping list before you go shopping or create recipes and get cooking suggestions. Track your expenses, so you know how much you've spent. Download now!",
+    "otherPlatforms": "Other Platforms",
+    "screenshotAlt": "KitchenOwl shopping list screenshot"
+  },
+  "grid": {
+    "together": {
+      "title": "Together",
+      "desc": "Households allow you to work on recipes, expenses, shopping lists, and meal plans together as a family or with other users."
+    },
+    "recipes": {
+      "title": "Recipes",
+      "desc": "Store recipes from the web or created by you, so you can fill your shopping list faster."
+    },
+    "smart": {
+      "title": "Smart",
+      "desc": "KitchenOwl adapts to you! It learns the order you usually tick off items and suggests recipes you like."
+    },
+    "shoppingLists": {
+      "title": "Shopping lists",
+      "desc": "With icons, amount, and categories every trip to the store will be fun."
+    },
+    "mealPlan": {
+      "title": "Meal Plan",
+      "desc": "Want to plan ahead? No problem, always know what recipes are planned for the week."
+    },
+    "balances": {
+      "title": "Balances",
+      "desc": "After your shopping trip simply enter the expense and divide it between all members accordingly."
+    }
+  },
+  "showcase": {
+    "heading": "Everything your household needs in one app",
+    "subheading": "Enable only the features your household uses, from simple grocery lists to full meal planning and expense splitting.",
+    "seeAll": "Explore all features",
+    "tabs": {
+      "shoppingList": {
+        "label": "Shopping List",
+        "headline": "Faster grocery runs, synced in real time",
+        "description": "Keep everyone in your household on the same list with smart sorting that adapts to your favorite store.",
+        "alt": "KitchenOwl shopping list screen",
+        "bullet1": "Real-time sync across Android, iOS, Web, and Desktop",
+        "bullet2": "Location-based lists that auto-switch and notify you when you arrive at a store",
+        "bullet3": "Categories, icons, quantities, and notes for every item",
+        "bullet4": "Smart ordering that learns how you move through the store"
+      },
+      "recipes": {
+        "label": "Recipes",
+        "headline": "Collect recipes and shop in one tap",
+        "description": "Save your own creations, generate ideas with an optional AI recipe chat, or import from almost any website and send ingredients straight to your list.",
+        "alt": "KitchenOwl recipes screen",
+        "bullet1": "Smart web recipe scraping with AI-powered HTML fallback for unsupported sites",
+        "bullet2": "Optional AI recipe generator chat to brainstorm and create custom recipes",
+        "bullet3": "Share recipes and import directly across KitchenOwl instances",
+        "bullet4": "Add missing ingredients to your shopping list in one click"
+      },
+      "mealPlanner": {
+        "label": "Meal Planner",
+        "headline": "Know what's for dinner all week",
+        "description": "Plan your weekly meals together and get smart suggestions based on your household's favorites.",
+        "alt": "KitchenOwl meal planner screen",
+        "bullet1": "Clear weekly overview of planned meals",
+        "bullet2": "Smart cooking suggestions when you need inspiration",
+        "bullet3": "Directly connected to your recipes and shopping list"
+      },
+      "expenses": {
+        "label": "Expenses",
+        "headline": "Split household costs without spreadsheets",
+        "description": "Log grocery trips and shared bills in seconds so everyone knows who owes what.",
+        "alt": "KitchenOwl expenses and balances screen",
+        "bullet1": "Automatic balance calculation between household members",
+        "bullet2": "Monthly spending overview and visual breakdowns",
+        "bullet3": "Flexible splitting for shared or individual expenses"
+      }
+    }
+  },
+  "recipeSpotlight": {
+    "title": "Save your favorite recipes",
+    "name": "Sticky Tofu with Coco-Lime-Rice",
+    "body": "Keep ingredients, steps, cooking time, and tags together, and add everything to your shopping list in one tap.",
+    "time": "40 min",
+    "servings": "3 servings",
+    "tagRice": "Rice",
+    "tagVegan": "Vegan",
+    "ingredient1": "Tofu (250g)",
+    "ingredient2": "Coconut milk (400ml)",
+    "ingredient3": "Jasmine rice (200g)",
+    "ingredient4": "Broccoli",
+    "ingredient5": "Lime",
+    "cta": "Take me to the recipe",
+    "alt": "Sticky Tofu with Coco-Lime-Rice recipe image"
+  },
+  "hosting": {
+    "heading": "Use our free cloud or self-host your own",
+    "subheading": "Start in seconds with the managed cloud service, or keep every byte on your own hardware.",
+    "cloud": {
+      "badge": "Fastest start",
+      "title": "Managed Cloud",
+      "price": "Free",
+      "desc": "Sign up and start organizing your household right away, with no server setup or maintenance required.",
+      "cta": "Open Web App",
+      "bullet1": "Instant access on app.kitchenowl.org",
+      "bullet2": "Encrypted in transit, zero ads or tracking",
+      "bullet3": "Sync across all your devices automatically",
+      "bullet4": "Delete your account and data anytime"
+    },
+    "selfhost": {
+      "badge": "Full control",
+      "title": "Self-Hosted",
+      "price": "Docker",
+      "desc": "Run KitchenOwl on your own server, Raspberry Pi, or NAS with complete ownership of your data.",
+      "cta": "Self-host guide",
+      "bullet1": "Simple Docker & Docker Compose deployment",
+      "bullet2": "100% of your data stays on your own server",
+      "bullet3": "Works with all official mobile & desktop apps and OIDC / SSO",
+      "bullet4": "Optional Home Assistant integration available"
+    }
+  },
+  "oss": {
+    "heading": "Open source and built for privacy",
+    "subheading": "KitchenOwl is community-driven software with no ads, no tracking, and no hidden paywalls.",
+    "opensource": {
+      "title": "Free & Open Source",
+      "desc": "Licensed under GNU AGPL-3.0. Inspect the code, contribute improvements, or build it yourself on GitHub.",
+      "link": "View on GitHub"
+    },
+    "privacy": {
+      "title": "Zero Tracking",
+      "desc": "The apps do not use tracking APIs and never sell or monetize your data. Your recipes and lists stay yours.",
+      "link": "Read Privacy Policy"
+    },
+    "community": {
+      "title": "Community-Driven",
+      "desc": "Available across Android, iOS, F-Droid, Web, and Desktop, translated by volunteers worldwide via Weblate.",
+      "link": "Help translate"
+    }
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "free": {
+      "q": "Is KitchenOwl really free?",
+      "a": "Yes. KitchenOwl is free and open-source software licensed under GNU AGPL-3.0. Both the official apps and the managed cloud service are free to use with no ads or paid tiers."
+    },
+    "selfhost": {
+      "q": "Do I need to self-host it, or can I just use the app?",
+      "a": "You do not need to self-host anything. You can sign up and use the free managed cloud service at app.kitchenowl.org right away. Self-hosting via Docker is completely optional for users who prefer running their own server."
+    },
+    "sharing": {
+      "q": "Can I share lists and recipes with my family or roommates?",
+      "a": "Yes. KitchenOwl is built around households. Invite family members, partners, or roommates to collaborate on shopping lists, recipes, meal plans, and shared expenses in real time."
+    },
+    "offline": {
+      "q": "Does KitchenOwl work offline?",
+      "a": "Yes, the native apps include partial offline support so you can view and tick off items on your shopping list even when you have poor reception in the grocery store."
+    },
+    "import": {
+      "q": "How do I import recipes from websites?",
+      "a": "Just paste the URL of a recipe into KitchenOwl (including links from other KitchenOwl instances) and it automatically scrapes the title, image, ingredients, and instructions. With optional AI HTML scraping enabled, it even works on websites without structured recipe data."
+    }
+  },
+  "cta": {
+    "title": "Ready to get started?",
+    "subtitle": "Take control of your kitchen today, free on mobile, web, and desktop."
+  },
+  "featuresPage": {
+    "title": "Features",
+    "subtitle": "All features can be enabled and disabled on a per-household basis.",
+    "apps": {
+      "title": "Apps",
+      "item1": "Native Android, iOS, Web, and Desktop applications for seamless access across all your devices",
+      "item2": "Partial offline support ensures you never lose track of your grocery list, even without an internet connection",
+      "item3": "Sleek and intuitive user interface designed following Material Design guidelines for a consistent and modern experience",
+      "item4": "Integration with Home Assistant to enable powerful automations and smart home connectivity",
+      "item5": "Regular updates and improvements based on user feedback to keep the apps reliable and feature-rich",
+      "item6": "Cross-platform synchronization to keep your data consistent no matter where you access it"
+    },
+    "shoppingList": {
+      "title": "Shopping list",
+      "alt": "Shopping list screenshot",
+      "item1": "Add items to your shopping list with ease and sync them in real time across multiple users and devices",
+      "item2": "Add detailed descriptions to items to specify quantities, brands, or special instructions",
+      "item3": "Categorize items to organize your list by store sections or personal preferences for faster shopping",
+      "item4": "Automatic sorting options that adapt to your favorite grocery stores for a more efficient shopping experience",
+      "item5": "Location-based shopping lists that automatically switch to the right list and notify you when you arrive at a store",
+      "item6": "Share shopping lists with family members or roommates to coordinate purchases seamlessly",
+      "item7": "Mark items as purchased and keep track of what's left to buy during your shopping trip"
+    },
+    "recipes": {
+      "title": "Recipes",
+      "alt": "Recipes screenshot",
+      "item1": "Manage and create your own recipes with an easy-to-use interface",
+      "item2": "Generate custom recipes through an optional AI recipe generator chat",
+      "item3": "Add recipes directly to your shopping list to streamline meal preparation",
+      "item4": "Automatically scrape recipes from websites, including AI-powered HTML fallback for unsupported sites",
+      "item5": "Discover new recipes curated to your tastes and dietary preferences",
+      "item6": "Organize recipes by categories, tags, or meal types for quick access",
+      "item7": "Share recipes with friends and family or import directly from other KitchenOwl instances"
+    },
+    "mealPlanner": {
+      "title": "Meal planner",
+      "alt": "Meal planner screenshot",
+      "item1": "Create a detailed meal plan to always know what you'll be eating throughout the week",
+      "item2": "Receive smart suggestions on what to eat next based on your preferences and pantry inventory",
+      "item3": "Sync meal plans with your shopping list to ensure you have all necessary ingredients"
+    },
+    "expenses": {
+      "title": "Expenses",
+      "alt": "Expenses screenshot",
+      "item1": "Manage balances and track expenses of household members",
+      "item2": "View a comprehensive overview of your monthly expenses to stay on budget",
+      "item3": "Split bills and expenses fairly among household members",
+      "item4": "Generate detailed reports and charts to analyze spending patterns"
+    }
+  }
+}

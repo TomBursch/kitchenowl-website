@@ -1,0 +1,38 @@
+---
+import ScreenshotFrame from './ScreenshotFrame.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  image?: ImageMetadata;
+  alt?: string;
+  right?: boolean;
+}
+
+const { title, image, alt = '', right = false } = Astro.props;
+---
+
+<div class="grid grid-cols-1 items-center gap-10 py-14 md:grid-cols-12">
+  {
+    image && !right && (
+      <div class="flex justify-center md:col-span-4" data-reveal="fade" data-reveal-delay="50">
+        <ScreenshotFrame src={image} alt={alt} width={640} size="sm" glow={true} />
+      </div>
+    )
+  }
+
+  <div class:list={[image ? 'md:col-span-8' : 'md:col-span-12']} data-reveal="left">
+    <h2 class="text-2xl font-bold text-neutral-900 sm:text-3xl">{title}</h2>
+    <div class="prose prose-neutral mt-4 max-w-none text-neutral-700">
+      <slot />
+    </div>
+  </div>
+
+  {
+    image && right && (
+      <div class="flex justify-center md:col-span-4" data-reveal="fade" data-reveal-delay="50">
+        <ScreenshotFrame src={image} alt={alt} width={640} size="sm" glow={true} />
+      </div>
+    )
+  }
+</div>

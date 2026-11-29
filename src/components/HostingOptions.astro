@@ -1,0 +1,116 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getHostingBullets, useTranslations } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const bullets = getHostingBullets(lang);
+---
+
+<section class="mx-auto max-w-6xl px-6 py-20">
+  <div class="mx-auto max-w-2xl text-center" data-reveal>
+    <h2 class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
+      {t('hosting.heading')}
+    </h2>
+    <p class="mt-4 text-lg text-neutral-600">{t('hosting.subheading')}</p>
+  </div>
+
+  <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+    <!-- Managed Cloud -->
+    <div
+      class="flex flex-col justify-between rounded-3xl border-2 border-primary/25 bg-white p-8 shadow-sm"
+      data-reveal
+    >
+      <div>
+        <div class="flex items-center justify-between gap-4">
+          <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            {t('hosting.cloud.badge')}
+          </span>
+          <span class="text-sm font-semibold text-neutral-500">{t('hosting.cloud.price')}</span>
+        </div>
+        <h3 class="mt-4 text-2xl font-bold text-neutral-900">{t('hosting.cloud.title')}</h3>
+        <p class="mt-2 text-neutral-600">{t('hosting.cloud.desc')}</p>
+
+        <ul class="mt-6 space-y-3 text-sm text-neutral-700 sm:text-base">
+          {
+            bullets.cloud.map((item) => (
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="mt-8">
+        <a
+          href="https://app.kitchenowl.org"
+          class="inline-flex w-full items-center justify-center rounded-2xl bg-primary px-6 py-3 text-base font-medium text-white transition-colors hover:bg-primary-dark"
+        >
+          {t('hosting.cloud.cta')}
+        </a>
+      </div>
+    </div>
+
+    <!-- Self-Hosted -->
+    <div
+      class="flex flex-col justify-between rounded-3xl border border-neutral-200 bg-neutral-50 p-8 shadow-xs"
+      data-reveal
+      data-reveal-delay="100"
+    >
+      <div>
+        <div class="flex items-center justify-between gap-4">
+          <span class="rounded-full bg-neutral-200 px-3 py-1 text-xs font-semibold text-neutral-700">
+            {t('hosting.selfhost.badge')}
+          </span>
+          <span class="text-sm font-semibold text-neutral-500">{t('hosting.selfhost.price')}</span>
+        </div>
+        <h3 class="mt-4 text-2xl font-bold text-neutral-900">{t('hosting.selfhost.title')}</h3>
+        <p class="mt-2 text-neutral-600">{t('hosting.selfhost.desc')}</p>
+
+        <ul class="mt-6 space-y-3 text-sm text-neutral-700 sm:text-base">
+          {
+            bullets.selfhost.map((item) => (
+              <li class="flex items-start gap-3">
+                <svg
+                  class="mt-0.5 h-5 w-5 shrink-0 text-primary"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="mt-8">
+        <a
+          href="https://docs.kitchenowl.org/latest/self-hosting/"
+          class="inline-flex w-full items-center justify-center rounded-2xl border border-neutral-300 bg-white px-6 py-3 text-base font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-100"
+        >
+          {t('hosting.selfhost.cta')}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

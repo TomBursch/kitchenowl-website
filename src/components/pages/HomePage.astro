@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../Hero.astro';
+import FeaturesGrid from '../FeaturesGrid.astro';
+import AppShowcase from '../AppShowcase.astro';
+import RecipeSpotlight from '../RecipeSpotlight.astro';
+import HostingOptions from '../HostingOptions.astro';
+import OpenSourceSection from '../OpenSourceSection.astro';
+import FaqSection from '../FaqSection.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('nav.home')} lang={lang} isHome={true}>
+  <Hero lang={lang} />
+
+  <section class="mx-auto max-w-6xl px-6 pb-8">
+    <FeaturesGrid lang={lang} />
+  </section>
+
+  <AppShowcase lang={lang} />
+
+  <RecipeSpotlight lang={lang} />
+
+  <HostingOptions lang={lang} />
+
+  <OpenSourceSection lang={lang} />
+
+  <FaqSection lang={lang} />
+
+  <section class="bg-primary py-16 text-white">
+    <div class="mx-auto max-w-6xl px-6 text-center">
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{t('cta.title')}</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-lg text-white/90">{t('cta.subtitle')}</p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="https://app.kitchenowl.org"
+          class="inline-flex items-center justify-center rounded-2xl bg-white px-6 py-3 text-base font-semibold text-primary shadow-xs transition-colors hover:bg-neutral-100"
+        >
+          {t('nav.goToWebApp')}
+        </a>
+        <a
+          href="https://play.google.com/store/apps/details?id=com.tombursch.kitchenowl"
+          class="inline-flex items-center justify-center rounded-2xl border border-white/40 px-5 py-3 text-base font-medium text-white transition-colors hover:bg-white/10"
+        >
+          Google Play
+        </a>
+        <a
+          href="https://apps.apple.com/app/kitchenowl/id1557453670"
+          class="inline-flex items-center justify-center rounded-2xl border border-white/40 px-5 py-3 text-base font-medium text-white transition-colors hover:bg-white/10"
+        >
+          App Store
+        </a>
+        <a
+          href="https://f-droid.org/packages/com.tombursch.kitchenowl/"
+          class="inline-flex items-center justify-center rounded-2xl border border-white/40 px-5 py-3 text-base font-medium text-white transition-colors hover:bg-white/10"
+        >
+          F-Droid
+        </a>
+        <a
+          href="https://docs.kitchenowl.org/latest/self-hosting/"
+          class="inline-flex items-center justify-center rounded-2xl border border-white/40 px-5 py-3 text-base font-medium text-white transition-colors hover:bg-white/10"
+        >
+          {t('footer.selfHostGuide')}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
