@@ -33,6 +33,6 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [/** @type {any} */ (tailwindcss())],
+    plugins: [tailwindcss()],
   },
 });

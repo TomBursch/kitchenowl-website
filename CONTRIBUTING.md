@@ -28,7 +28,7 @@ The `description` is a descriptive summary of the change the PR will make.
 - One PR per fix or feature
 
 ### Requirements
-- Node.js (v20+)
+- Node.js (v22.23.4+ / v24+)
 
 ### Setup & Install
 - Install dependencies with `npm install`
