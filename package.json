@@ -14,7 +14,7 @@
     "@astrojs/sitemap": "^3.7.6",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.1.0",
-    "astro": "^5.7.0",
+    "astro": "^7.4.13",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
